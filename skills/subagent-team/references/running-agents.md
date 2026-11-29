@@ -8,6 +8,7 @@ Operational rules for dispatching, continuing and stopping agents, in any harnes
 - **Never interrupt running work** to free a slot or tidy up. If the user redirects an active task, cancel it, confirm it actually stopped, then continue or redispatch.
 - **Wait for completion notifications**; do not poll logs or intermediate files for reassurance. Liaisons do the waiting for external jobs ([external-teams.md](external-teams.md), "Waiting without burning the host").
 - **Launch independent work in one message** so it runs concurrently; in-house and external work run at the same time, each external job with its liaison.
+- **Pace each external account.** Keep at most one or two moderate-sized jobs in flight on a single account and avoid bursts of small jobs or health pings ([quota.md](quota.md), "Pacing jobs per account").
 - **Worktrees** only for genuinely parallel writes to the same area, or to protect unfinished state. Never delete a worktree something still depends on; prefer recoverable cleanup over `rm -rf`.
 - **Commit a verified snapshot while a writer is still editing.** When a file you want to commit is in another agent's active lease, stage the verified content without its unfinished edits: `git hash-object -w <verified copy>` and `git update-index --cacheinfo 100644,<hash>,<path>`, then commit and check `git show --stat HEAD`. Never stash or revert the writer's work to get a clean tree.
 - **Only stop processes you started** (by PID or your own port), never by name pattern; never start, stop or restart the user's dev server. Ask the user to.

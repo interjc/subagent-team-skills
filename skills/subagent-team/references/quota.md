@@ -39,6 +39,16 @@ Check at four moments, cheapest source first; never spend a job only to measure 
 
 Sources, in order: what the job result and log already contain; the channel's own usage or status command where it has a headless one; the user, who can see a dashboard or an interactive status view the agent cannot. Which command each tool offers changes between versions and is *unverified* here: check the tool's help, and record what worked in the roster row. When nothing reports a number, the state is `unknown`; say so instead of assuming plenty.
 
+## Pacing jobs per account
+
+Subscription-backed accounts and multi-vendor harnesses often enforce burst and concurrency limits that do not announce themselves as a quota balance. Pace dispatches per account so routine work does not trip a temporary block:
+
+- **Size jobs moderately.** Give an account one self-contained, independently verifiable unit per job (for example "the server fixes", not five micro-edits). Prefer one medium job over several small ones on the same account, and merge small follow-ups into the next round instead of firing them separately.
+- **Cap concurrency per account.** Run at most one or two jobs at a time on a single account by default, unless the user's plan sets a different limit. To run more work in parallel, spread across other allowed channels or user-declared accounts only as the user's strategy allows ("When a channel · model or account runs out" below, "Spending a channel first and spreading across declared accounts", and [profiles.md](profiles.md)).
+- **Avoid bursts and ping storms.** Do not fire back-to-back small jobs or repeated health-check pings against one account. After a failure, space any health check at least 10 minutes apart.
+- **Recognising throttling.** An explicit HTTP `429` or rate-limit message is the clear signal, but an account can also start failing every request almost immediately with an opaque `4xx` after a burst (for example HTTP `400` with no error code, or an authorization-layer rejection across models). When even a trivial ping fails while another declared account or channel serving the same model still works, treat it as throttling or a temporary account block: mark the ledger entry `exhausted` or `low` with the observed signal and check time, switch along the ladder in "When a channel · model or account runs out", probe the account once after about 10 minutes, and update the ledger when it recovers. Never retry in a loop.
+- **Keep running jobs in place on recovery.** When a primary account recovers while a fallback job is already running, let that job finish on its current account (switching mid-job costs a restart) and route only new jobs back to the primary.
+
 ## When a channel · model or account runs out
 
 Exhaustion is an availability failure, not a quality one: it does not count against the team ([external-teams.md](external-teams.md), "Quality of a channel"), and it is an exception to "rework goes to the same agent": the rest of the job moves to the substitute.

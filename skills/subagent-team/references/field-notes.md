@@ -52,6 +52,10 @@ A re-read of both projects' policies, boards and progress records, looking for h
 - Before delivery, give the user a list of *default assumptions* to correct in bulk instead of asking item by item.
 - An implementer refused to edit `AGENTS.md` because a message from another agent is not the user's authorization. That was correct. Quote the user's words (with date and the files they cover) in the brief; when authorization is incomplete, the director goes back to the user instead of "insisting" in a brief.
 
+## Burst throttling on one external account (2026-11)
+
+In a session using a multi-vendor harness, a director sent four parallel jobs plus several back-to-back health-check pings to one subscription-backed external account. About 40 minutes in, every new request on that account — including a one-line ping, across two models — failed in ~0.3 s with an opaque HTTP `400` "Bad Request" (no error code; response headers pointed to an authorization-layer rejection rather than a `429`), while a second user-declared account serving the same model kept working. The blocked account recovered on its own after roughly 10–15 minutes. Treat sudden opaque `4xx` failures after a burst as temporary throttling: keep each account to one or two moderate-sized jobs at a time, avoid rapid pings or micro-job fan-out, switch along the fallback ladder, and probe once after about 10 minutes ([quota.md](quota.md), "Pacing jobs per account").
+
 ## Contracts and parallel work
 
 - Write the contract before parallel dispatch: core types, state, interface signatures, component names and props, directories. Dispatch only once it type-checks.
