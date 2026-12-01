@@ -4,7 +4,7 @@ description: Outsource well-specified bulk coding work to another vendor's agent
 license: MIT with Commons Clause v1.0 (see LICENSE)
 compatibility: Built for Claude Code (primary) and Codex (secondary) as the host; other hosts are unverified. Needs a shell. The helper scripts need Node.js 22+ (24 or newer recommended, through nvm); external agents need their own CLIs and accounts (Codex CLI, agy, OpenCode). Run scripts/doctor.mjs first.
 metadata:
-  version: "0.7.1"
+  version: "0.7.2"
 ---
 
 # CLI Agent Delegation
@@ -40,7 +40,7 @@ Before the first external job, ask the user one multi-select question: which det
 
 When the user asks to check, add or drop a team ("can Codex take this?", "stop using agy"), follow [references/roster-and-verification.md](references/roster-and-verification.md). Never interrupt running jobs for it.
 
-A preference such as "use OpenCode's GPT models for now" usually follows quota (credits about to expire, a channel used up): recommend **session scope** when you ask its scope, apply it to new jobs only, and leave running jobs on their team. Watch quota while jobs run: when a channel · model runs out, the layer above switches along that resource's fallback chain to the same-tier model on another allowed channel, comes in-house once every external option is out, and records the state and reset time in the plan's quota ledger; spending a plentiful quota first is the user's choice ([references/quota.md](references/quota.md)). When a team · model needs content rework twice in a row, the next job goes to a stronger model on that channel or to another team.
+A preference such as "use OpenCode's GPT models for now" usually follows quota (credits about to expire, a channel used up): recommend **session scope** when you ask its scope, apply it to new jobs only, and leave running jobs on their team. Watch quota while jobs run: when a channel · model runs out, the layer above switches along that resource's fallback chain to the same-tier model on another allowed channel, comes in-house once every external option is out, and records the state and reset time in the plan's quota ledger. Keep jobs moderate-sized, one or two per account at a time; on a `400` or `429`, move the affected work to the fallback, probe the primary every 10 minutes, and return to the planned roles once it answers; spending a plentiful quota first is the user's choice ([references/quota.md](references/quota.md)). When a team · model needs content rework twice in a row, the next job goes to a stronger model on that channel or to another team.
 
 ## 2. Gate: should this be outsourced at all?
 

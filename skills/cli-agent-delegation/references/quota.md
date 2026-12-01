@@ -24,7 +24,11 @@ State is `plenty`, `ok`, `low`, `exhausted` or `unknown`; `accountQuota` also ac
 2. **The channel's own usage or status view.** Whether a tool offers one headless differs by tool and version and is *unverified* here: check its help, and note what worked.
 3. **The user**, who can see dashboards and interactive status views the agent cannot. Ask at session start (`compute-config.mjs start` surfaces accounts or quotas expiring within 3 days), and again when a reset time is unknown.
 
-Never spend a job only to measure quota, and read the ledgers via `compute-config.mjs resolve --role <r> --host <id>` before each batch: `resolve` excludes exhausted or undeclared accounts, and a batch that will not fit on a `low` channel goes to the substitute (or gets at most one job under `load-balance`).
+Never spend a job only to measure quota (recovery probes, below, are the one exception), and read the ledgers via `compute-config.mjs resolve --role <r> --host <id>` before each batch: `resolve` excludes exhausted or undeclared accounts, and a batch that will not fit on a `low` channel goes to the substitute (or gets at most one job under `load-balance`).
+
+## Pacing and throttling
+
+Subscription accounts and multi-vendor harnesses enforce burst and concurrency limits that do not show as a balance. Give each account one self-contained, moderate-sized job at a time (two at most unless the user's plan says otherwise), and never cut one coherent change into many small parallel jobs: that fan-out is the most common trigger of a temporary freeze, seen repeatedly on GPT channels (as of 2026-12). Treat any HTTP `400` or `429` from a dispatch, including an opaque `400` with no error code, as throttling: do not resend to that account, record it, move that job and the related queued jobs to the fallback below, and start recovery probes.
 
 ## When a channel · model or account runs out
 
@@ -44,7 +48,7 @@ Ask the user before switching only when no substitute was agreed and the switch 
 
 ## Coming back
 
-Once a recorded reset time has passed, the next suitable job may go back to that channel · model or declared account and doubles as the probe; if it fails on quota again, record the new time. With no reset time, ask the user once and keep the channel or account out until they answer. Do not poll or hold work waiting for a reset unless the user asks; jobs already running on the substitute finish there. The ledger file outlives the session, so the next session starts from it; record every quota event there as it happens, and log the job with outcome `quota`.
+After throttling, probe the primary every 10 minutes while the session still has work for its roles: one minimal request ("reply OK" at the lowest effort, or a channel call that exercises authorization), never a real job, never faster, never a retry loop, and never before a reset time the error gave. Use the host's timer (a background sleep or a scheduled wake-up), not a foreground wait. Record each probe in the ledger. Once a probe succeeds, mark the entry `ok` and return to the planned role assignment without asking: new and queued jobs go back to their planned channel, role-based review routing is restored, and jobs already running on the substitute finish there; ramp up with one job first. After an hour of failed probes, ask the user once whether they know the reset, and keep probing until they answer. Exhaustion with a known reset hours away is not throttling: wait for the reset, then the next suitable job doubles as the probe; if it fails on quota again, record the new time. Apart from these probes, do not poll or hold work waiting for a reset unless the user asks. The ledger file outlives the session, so the next session starts from it; record every quota event there as it happens, and log the job with outcome `quota`.
 
 ## Spending a channel first and spreading across declared accounts
 
