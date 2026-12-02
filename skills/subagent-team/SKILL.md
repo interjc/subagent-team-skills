@@ -4,7 +4,7 @@ description: Run multi-file, multi-phase coding work as a small software organis
 license: MIT with Commons Clause v1.0 (see LICENSE)
 compatibility: Built for Claude Code (primary) and Codex (secondary); other hosts are unverified. The method itself needs nothing but a harness that can spawn subagents. The optional helper scripts need Node.js 22+ (24 or newer recommended, through nvm) and git; run scripts/env-check.cjs at the start of a session.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Subagent Team

@@ -65,6 +65,14 @@ Exhaustion is an availability failure, not a quality one: it does not count agai
 | 3 | Another model of the same tier on the same channel, when it has its own allowance | A drop below the job's tier is not a ladder step: state it, and use it only for work the weaker model can carry. |
 | 4 | **In-house**, when every allowed external option for that tier is out | The table below. The flow changes from `outsource` to `direct`; no liaison is needed. |
 
+**Alternating the declared accounts of one vendor (`primary-backup`).** Treat the accounts as whole blocks used one at a time, never as a pool:
+
+- Use only the primary while it has quota. When it runs out, move **all** of that vendor's work to the backup in one step.
+- Stay on the backup until it runs out or the primary's reset time has passed, then switch back the same way. If both are out, go down the ladder to the next channel or in-house.
+- Never run two accounts of one vendor at the same time. Never round-robin dispatches between them, and never split them by capability (for example text work on one account while image work runs on the other). Recovery probes follow the same rule: one account at a time.
+
+**Move roles, not only the failed job.** When a vendor's channel runs out, everything that vendor was carrying moves to the substitute at once: queued and in-flight jobs, pending reviews, and any coordinating role hosted there (a task orchestrator, a liaison). Do not probe first, and do not wait for the reset before switching; probing is how you decide when to come **back** ("Recovery probes and returning to the plan"). Review independence still holds after the move: if the substitute is the same vendor as the author, the review goes to another vendor (in-house, if no other external vendor is left), and the card says so.
+
 **Accounts are user-declared only.** The agent uses only accounts the user explicitly listed in `accounts` and signed into, following the strategy (`primary-backup`, `spread`, or `fixed`) and profile the user chose. Never discover credentials, sign in, rotate accounts on your own to dodge a limit, or route through an account-pooling proxy (`cli-agent-delegation`, `references/compliance.md`). Spreading work across two or more accounts the user explicitly declared and authorized ("may work be spread across your accounts of `<vendor>`?" in the planning interview, [profiles.md](profiles.md)) is valid under `spread` or the `load-balance` profile; undeclared accounts are always excluded.
 
 In-house substitutes for an external tier:

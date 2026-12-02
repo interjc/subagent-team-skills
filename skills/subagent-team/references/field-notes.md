@@ -60,6 +60,11 @@ In a session using a multi-vendor harness, a director sent four parallel jobs pl
 
 In another multi-vendor harness session, two documentation jobs in a row on one GPT account each failed part-way with an opaque HTTP `400` "Bad Request"; the first had already edited three files. The partial edits passed review and were kept, and the rest went to the in-house mid tier. The user then set the rule: keep delegated jobs coarse so concurrency stays low, send work hit by a `400` or `429` to the fallback, probe the primary every 10 minutes, and move roles back to the planned assignment as soon as it answers, without waiting for a new session ([quota.md](quota.md), "Recovery probes and returning to the plan").
 
+## Two accounts of one vendor and a whole-vendor outage (2026-12)
+
+- With two declared accounts of one vendor, the user asked that they never be mixed: no spreading in parallel, no split by capability (text on one, images on the other). Use the primary alone, move to the backup as a block when it runs out, and move back after the reset.
+- When a vendor ran out mid-session, two coordinating roles and a pending review on it failed at the same moment. Rerouting only the job that reported the error would have left the rest dead: move every role the vendor carries in one step, and use probes only to decide when to come back.
+
 ## Contracts and parallel work
 
 - Write the contract before parallel dispatch: core types, state, interface signatures, component names and props, directories. Dispatch only once it type-checks.
