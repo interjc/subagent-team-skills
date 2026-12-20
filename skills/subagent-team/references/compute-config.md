@@ -113,6 +113,8 @@ node scripts/compute-config.mjs reviewed --scope global --what preferences --dec
 
 ## When the user changes it
 
+With Node.js 22+, make every change through `compute-config.mjs`, not by editing the JSON by hand: the commands validate as they write (without Node.js, hand edits in the same format are the only way, so check them against the shapes above). When a command refuses to run because the file fails validation (for example, an account declaration written into `quota` instead of `accounts`), show the user the error and fix the file with their consent. Do not work around it, for instance by appending usage lines by hand.
+
 Overrides default to **session scope** (`--scope session --session <key>`). Ask once whether to keep the change (`session`, `project`, or `global`) unless the user's words settle it; silence never promotes ([user-overrides.md](user-overrides.md)).
 
 | Answer | Action |

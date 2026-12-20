@@ -38,6 +38,16 @@ Constraints are orthogonal filters stored in `constraints` (top-level, per host 
 
 **Narrowing merge rule.** Merging global → project → host → session can only restrict, never widen: `denyVendors` takes the union, `onlyVendors` takes the intersection when both sides are non-empty (else the non-empty side), and `inHouseOnly` takes logical OR.
 
+## Dividing work by vendor
+
+Users with several vendors usually split the roles by what each vendor does well, and change the split as quota and models change. As of 2026-12, one user ran this split. The host's vendor orchestrated, designed, accepted and took expert calls. A second vendor's strong model reviewed, checked, wrote tests, ran acceptance and did online research. A third vendor executed specified work and drafted copy, translations and images. This is an example, not a default.
+
+- **Record the split as routing, not prose.** Put it in `routing.<role>` or `hosts.<id>.roles`. A split that holds for a period goes in a schedule with `until` (schedules reorder `routing` roles; a role pinned in `hosts.<id>.roles` ignores their `prefer`, so change that entry directly, note its end date, and restore it by hand when it ends), and the split it falls back to is written down too ("Lifecycle and cadence", below; [user-overrides.md](user-overrides.md), "How long an instruction lasts").
+- **Review independence follows the model's vendor, not the channel.** A model served through another vendor's tool keeps its own vendor. For example, a Claude model reached through agy is still Anthropic, so a Claude reviewer is not independent of it. A second account or another channel of the same vendor is no second opinion either. When the user allows a same-vendor review, use another account or model, start a fresh session, and say on the card that it is a same-vendor review.
+- **The top tier is for the hardest calls only.** Routine review and acceptance go to the reviewer vendor's strong model at high effort. Simple fact-checks go to the fast tier. The top model (the "expert") handles design, decisions where every option has a flaw, and the rare review the strong model cannot settle. Users had to correct this more than once.
+- **Spare quota does not move a role.** When the director's own vendor has quota to spare, it may help where that pays: a second review round, small fixes, or covering for a slow executor. Implementation and review do not move to it just because quota is there. A user had to say it in so many words: do not use a vendor just for the sake of using it.
+- **Change a model only for a reason**: the channel ran out, or the work needed content rework twice in a row. Write the reason on the card ([SKILL.md](../SKILL.md), "External teams and the liaison").
+
 ## Custom profiles and legacy mapping
 
 Define a custom profile in `compute.json` under `profiles.<name>` extending a built-in (or another custom profile; cycles are an error), optionally overriding `parallelism` (`max`, `normal`, `low`) and `note`:

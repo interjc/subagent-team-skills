@@ -13,6 +13,14 @@ Users steer a running team with short instructions: "use OpenCode's GPT models f
 | "always", "everywhere", "on this machine", "for all projects" | **global** | compute plan: `compute-config.mjs ... --scope global`, or `promote --session <key> --scope global --all`; a process rule has no global home in these skills: ask whether it goes into this project's `AGENTS.md` |
 | a date or condition ("until the 4th", "while the credits last") | **lasting until it expires** | as project or global, with the end in the entry (`--until` on `profile use`, `until=` on a schedule, `--expires` on quota or account); for an `AGENTS.md` rule, the end date in the rule, and when it expires remove it and mark it overturned in `decisions.md` |
 
+### Keeping lasting rules readable
+
+Lasting compute rules pile up: an account is added, the order of a vendor's accounts changes, a channel is dropped, a split holds "until the 16th". In one user's notes, a dozen dated rules about the order of one vendor's accounts sat side by side, each one replacing part of an earlier one. The next agent then had to work out from dates which rule still applied.
+
+- **Rewrite the current rule in place.** When an order, split or channel changes, edit the entry that holds it (`hosts.<id>.serves`, `routing`, a schedule) to the new state. Keep the user's words and the date in its `note`, and move the replaced text to a history list marked superseded. Rules that are in force never contradict each other.
+- **Every time-boxed rule carries its end in machine form** (`until=` on a schedule, `--until` on a profile, `expires` on an account), plus what it falls back to. Not every end is announced: `start` asks about a profile whose `until` has passed and an account about to expire, while an expired schedule only stops matching (`show` lists it under `expiredSchedules`), and a pinned role changed by hand ends only when you restore it. Check the dated entries at the start-up dialog, then remove what has ended, restore its fallback, and say so in one line.
+- **Record the channel and the account, not just the model.** "GPT reviews" is ambiguous when GPT is reachable through three tools and five accounts. In one project the channel was recorded wrong for exactly this reason.
+
 ### Promoting, declining and carry-over
 
 ```bash
