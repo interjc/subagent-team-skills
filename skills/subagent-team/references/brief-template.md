@@ -48,6 +48,14 @@ Imitate <path> for <naming / structure / test style>.
 - Do not start or restart dev servers; the user's server is already running at <url>.
 - Do not edit .env* or read secrets. Never print a secret or token value, in commands, logs or your report; masking fails open, so compare by hash and refer to the file by name.
 - No repo-wide rewriting commands (eslint --fix ., formatters): others are editing in parallel.
+- [Unattended runs] Use only these tools and commands: <file edit tools, the acceptance commands below,
+  read-only git/grep/cat>. Nobody is here to approve a prompt: if an action needs approval, do not
+  wait; use another way, or skip it and say so in your report.
+- Bound long commands with <the runner's timeout | `timeout <n>` | `gtimeout <n>` on macOS>, run them
+  non-interactively (`CI=1`, stdin from /dev/null), and report each command's exit code
+  (`set -o pipefail` when piping): a pipe can hide a failure.
+- Write your report to <report path inside the lease> before your final reply, and keep it updated
+  as you go: if your session ends early, the file is what survives.
 - <task-specific prohibitions, each with its reason so you don't "helpfully" work around it>
 
 ## New i18n keys / shared-file changes
@@ -168,4 +176,6 @@ The expert (L2) is a read-only high or top-tier subagent. It answers "how should
 - [ ] Every external job has a liaison (or the director tracks it), and its ids go on the card at dispatch.
 - [ ] The next step depends on this result? Then dispatch in the foreground or plan how you will be notified.
 - [ ] No secret can reach a report: secrets are compared by hash and named by file. If one reaches a report anyway, treat that report as exposed, do not quote it, and compare hashes against the deployed config to judge scope.
+- [ ] Unattended run? Every command the job needs runs without an approval prompt, the brief and its inputs live inside the agent's workspace, and nothing in it conflicts with the repository's `AGENTS.md`.
+- [ ] Model and effort are passed explicitly, in the channel's own option key; a default effort can be `low`.
 - [ ] Authorization for anything beyond the default (editing docs or agent config, deploying) is quoted verbatim from the user, with the files it covers.

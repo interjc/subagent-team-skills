@@ -90,7 +90,7 @@ For the confirmed host, establish once, and write the answers into `hosts.<id>.c
 
 - **Claude Code** (primary, verified): [harness-claude-code.md](harness-claude-code.md).
 - **Codex** (secondary, verified): [harness-codex.md](harness-codex.md).
-- **T3 Code** (partly exercised 2026-11): wrapper harness (`scenario: "harness"`, `kind: "multi-vendor"`). Detection, per-child provider and model, and child agents on another vendor's provider were exercised; other capabilities are *unverified*.
+- **T3 Code** (partly exercised 2026-11 to 2026-12): wrapper harness (`scenario: "harness"`, `kind: "multi-vendor"`). Detection, per-child provider and model, and child agents on another vendor's provider were exercised; the dispatch, approval, stall and auto-resume mechanics, each with its own support level, are in [harness-t3-code.md](harness-t3-code.md). Other capabilities are *unverified*.
 - **Other hosts** — OpenCode (*unverified*), Cursor (*unverified*), agy (*unverified*), Gemini CLI (*unverified*, deprecated — merged into agy), **Orca** (*not tested*), **Pi** (*not tested*), and **bot front ends** (*not tested*): they install these skills through the Agent Skills format. Classify the scenario ([scenarios.md](scenarios.md)), run the capability checklist above, map whatever subagent mechanism they offer onto L2 and L3, and keep the board in the repository, which works everywhere. Write what you verify into `hosts.<id>` and the policy section, marked with the date, so the next session does not redo it.
 
 The same CLI can be a host in one project and an external team in another (Codex as the main session, or Codex CLI as an L4 contractor). The role comes from how it is used, not from the tool.
